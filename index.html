@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ariarei's little corner
+</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP BANNER (swap the text for an image: <img src="banner.png" alt=""> ) -->
+  <header class="banner">
+    <!-- STAMP MARQUEE: add your stamps inside .marquee-group.
+         Each stamp is one <span class="stamp">. To use an image, write:
+         <span class="stamp"><img src="my-stamp.png" alt=""></span>
+         The scrolling loop is built automatically by script.js. -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="stamp-track">
+        <div class="marquee-group">
+          <span class="stamp">♡</span>
+          <span class="stamp">★</span>
+          <span class="stamp">✿</span>
+          <span class="stamp">☾</span>
+          <span class="stamp">♪</span>
+          <span class="stamp">✧</span>
+          <span class="stamp">☁</span>
+          <span class="stamp">❀</span>
+        </div>
+      </div>
+    </div>
+        <img class="banner-img" src="Header.png" alt="Ariarei's little corner">
+  </header>
+
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <nav class="sidebar" aria-label="Main">
+      <h2>♡ navigate</h2>
+      <ul id="nav-main"></ul>
+      <h2>★ my picks</h2>
+      <ul id="nav-picks"></ul>
+      <div class="buttons" id="buttons"></div>
+    </nav>
+
+    <!-- MAIN COLUMN -->
+    <main>
+      <section class="box welcome">
+        <h2>welcome ~ ✿</h2>
+        <p>Use the links on your left to navigate this site.</p>
+        <p>Welcome to my little corner of the internet! This website is a place where I share my fav things and thoughts. the website design is inspired by early 2000s web design. This was for a school project, but maybe it will be real someday</p>
+        <p>You are visitor number: <span class="counter" id="counter">000001</span></p>
+        <p>I'm super active on my other platforms: <a href="#">socials</a> link here!</p>
+      </section>
+
+      <section class="box">
+        <h2>about the cursor ✧</h2>
+        <p>It's pusheen one of my favorite grey web cat </p>
+      </section>
+
+      <!-- DIARY / UPDATES (edit the list in script.js) -->
+      <section class="box">
+        <h2>updates ♪</h2>
+        <div id="entries"></div>
+      </section>
+
+      <!-- ABOUT + FAVORITES -->
+      <section class="box about">
+        <h2>meet the creator! ✿</h2>
+        <div class="profile">
+          <div class="avatar" role="img" aria-label="Profile picture placeholder">your pic</div>
+          <ul class="facts">
+            <li>age: 23</li>
+            <li>pronouns: she/her </li>
+            <li>birthstone: Ruby</li>
+            <li>location: ??</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>favorites! ☎</h2>
+        <ul class="facts">
+          <li>treats: ...</li>
+          <li>animals: ...</li>
+          <li>season: ...</li>
+          <li>guilty pleasure: ...</li>
+        </ul>
+      </section>
+
+      <p class="guestbook"><a href="#">sign my guestbook ♡</a></p>
+    </main>
+  </div>
+
+  <footer>© <span id="year"></span> Your Name ~ made with ♡ and html</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
