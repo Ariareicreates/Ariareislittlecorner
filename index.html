@@ -1,100 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ariarei's little corner
-</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Layout</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- pixel font for the microblog -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 </head>
+<script src="chatbot.js" defer></script>
 <body>
-<div class="page">
+        <div id="container">
+            <div id="headerArea">
+                <div id="header" style="height: 196px;"></div>
+                <nav id="navbar" Img src="". . ." border ="1" style ="margin-bottom: 0px;"><ul>
+                <marquee direction="right">
+                    <img src="sm_fever_button.gif">
+                    <img src="linkthree.jpg">
+                    <img src="sailormoonmicrobar.gif">
+                    <img src="sweet_homepage.gif">
+                    <img src="hka024.gif">
+                    <img src="NukoChannelButton.gif">
+                    <img src="got_html.gif">
+                    <img src="css.gif">
+                    <img src="hosted_on_macintosh.gif">
+                    <img src="girls-mode-button.png">
+                </marquee>
+                </nav>
+            </div>
 
-  <!-- TOP BANNER (swap the text for an image: <img src="banner.png" alt=""> ) -->
-  <header class="banner">
-    <!-- STAMP MARQUEE: add your stamps inside .marquee-group.
-         Each stamp is one <span class="stamp">. To use an image, write:
-         <span class="stamp"><img src="my-stamp.png" alt=""></span>
-         The scrolling loop is built automatically by script.js. -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="stamp-track">
-        <div class="marquee-group">
-          <span class="stamp">♡</span>
-          <span class="stamp">★</span>
-          <span class="stamp">✿</span>
-          <span class="stamp">☾</span>
-          <span class="stamp">♪</span>
-          <span class="stamp">✧</span>
-          <span class="stamp">☁</span>
-          <span class="stamp">❀</span>
-        </div>
-      </div>
-    </div>
-        <img class="banner-img" src="Header.png" alt="Ariarei's little corner">
-  </header>
-
-  <div class="layout">
-
-    <!-- LEFT SIDEBAR -->
-    <nav class="sidebar" aria-label="Main">
-      <h2>♡ navigate</h2>
-      <ul id="nav-main"></ul>
-      <h2>★ my picks</h2>
-      <ul id="nav-picks"></ul>
-      <div class="buttons" id="buttons"></div>
-    </nav>
-
-    <!-- MAIN COLUMN -->
-    <main>
-      <section class="box welcome">
-        <h2>welcome ~ ✿</h2>
-        <p>Use the links on your left to navigate this site.</p>
-        <p>Welcome to my little corner of the internet! This website is a place where I share my fav things and thoughts. the website design is inspired by early 2000s web design. This was for a school project, but maybe it will be real someday</p>
-        <p>You are visitor number: <span class="counter" id="counter">000001</span></p>
-        <p>I'm super active on my other platforms: <a href="#">socials</a> link here!</p>
-      </section>
-
-      <section class="box">
-        <h2>about the cursor ✧</h2>
-        <p>It's pusheen one of my favorite grey web cat </p>
-      </section>
-
-      <!-- DIARY / UPDATES (edit the list in script.js) -->
-      <section class="box">
-        <h2>updates ♪</h2>
-        <div id="entries"></div>
-      </section>
-
-      <!-- ABOUT + FAVORITES -->
-      <section class="box about">
-        <h2>meet the creator! ✿</h2>
-        <div class="profile">
-          <div class="avatar" role="img" aria-label="Profile picture placeholder">your pic</div>
-          <ul class="facts">
-            <li>age: 23</li>
-            <li>pronouns: she/her </li>
-            <li>birthstone: Ruby</li>
-            <li>location: ??</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="box">
-        <h2>favorites! ☎</h2>
-        <ul class="facts">
-          <li>treats: ...</li>
-          <li>animals: ...</li>
-          <li>season: ...</li>
-          <li>guilty pleasure: ...</li>
+    <div id="flex">
+    <aside id="leftSidebar">
+        <img src="personal.gif" width="170" height="24">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="graphic-design.html">Graphic Design</a></li>
+            <li><a href="tech-channel.html">Tech Channel</a></li>
         </ul>
-      </section>
+        <img src="mypicks.gif" width="170" height="24">
+        <ul>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="anime.html">Anime</a></li>
+        </ul>
+    </aside>
+                <main>
 
-      <p class="guestbook"><a href="#">sign my guestbook ♡</a></p>
-    </main>
-  </div>
+                    <h1>Welcome to my blog</h1>
+                    <p><strong>Please read this first!</strong></p>
+                    <p>This website is a simple blog where I share my thoughts and experiences.</p>
+                    <p>This was made with JS/HTML/CSS</p>
+                    <p>I hope you enjoy the format of the site as it is heavily inspired by 2000s Neocities blogs since I grew up exlporing those sites!</p>
+                    <p>I also build a chatbot so you can talk to me but also it will help you explore the site a bit more</p>
+                    <img src="chocobow.png">
+                    <h1>Microblog</h1>
+                    <section class="microblog" aria-label="Microblog">
+                        <div class="feed" tabindex="0">
 
-  <footer>© <span id="year"></span> Your Name ~ made with ♡ and html</footer>
-</div>
-<script src="script.js"></script>
+                            <article class="entry" id="post-2025-09-06">
+                                <img class="avatar" src="happy2.jpeg" alt="">
+                                <div class="entry-body">
+                                    <h2 class="entry-date"><a href="#post-2026-12-16">12.16.2026</a></h2>
+                                    <p class="entry-text">
+                                        The end of year is so fast. I'm finally writing some content on this. Maybe I will actually publish it eventually once I get a hang of coding and practicing this more.
+                                    </p>
+                                </div>
+                            </article>
+                            <!-- ===== END ENTRY ===== -->
+
+                            <article class="entry" id="post-2025-09-01">
+                                <img class="avatar" src="happy.jpeg" alt="">
+                                <div class="entry-body">
+                                    <h2 class="entry-date"><a href="#post-2026-12-01">12.1.2026</a></h2>
+                                    <p class="entry-text">
+                                       Protcratinating is one of my biggest flaws. I have been putting off writing content for this site for a while now. I will try to write more content in the future.
+                                    </p>
+                                </div>
+                            </article>
+
+                        </div>
+                    </section>
+                </main>
+                <aside id="rightSidebar">
+                    <h2>meet the creator </h2>
+                    <img src="hearts.png">
+                    <p> age: 23</p>    
+                        <p> prounouns: she/her</p>
+                        <p> birthstone: ruby</p>
+                    </p>
+                    <img src="hearts.png">
+                    <h1> favorites </h1>
+                    <p> treats: anything tea or coffee/ morinaga ramune candy</p>
+                    <p> animals: Cats / bunnies </p>
+                    <p> season: Spring/Fall </p>
+                    </ul>
+                </aside>
+            </div>
+            <footer id="footer">ARIA/LABO 2026</footer>
+        </div>
 </body>
+<style type="text/css">body { cursor: url('data:image/x-icon;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnkMZblN5NjN1Wl+cAAAAKJVkKJVkKJVkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKJVkKJVkKJVkKJVkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKJVkKJVkKJVkKJVkKJVkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////////4AAAA+AAAAPgAAAD4AAAA+AAAAfgAAAH4AAAB+AAAA/gAAAP4AAAD+AAAA/gAAAf4AAAH+AAAB/gAAAf4AAAH/AAAB/wAAA/8AAAf/AAAH/wAAA/8AAAP+AAAB3B//AMz///hH////w////8H/////////w=='), auto; }</style>
 </html>

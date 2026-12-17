@@ -1,0 +1,1114 @@
+:root {
+    --header-image: url('header.png');
+    --body-bg-image: url('polkadotback.png');
+
+    /* colors */
+    --content: #6b6e25;
+    --cream: #ffebe9;   /* header text + light areas */
+    --ink:   #32140a;   /* body text + dark areas */
+}
+
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-Regular.ttf');
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-Bold.ttf');
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-Italic.ttf');
+    font-style: italic;
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url('https://sadhost.neocities.org/fonts/Nunito-BoldItalic.ttf');
+    font-style: italic;
+    font-weight: bold;
+}
+
+body {
+    font-family: 'DotGothic16', 'Nunito', sans-serif;
+    font-synthesis: none; /* pixel font has no bold/italic, so don't fake them (looks smudgy) */
+    line-height: 1.5;
+    margin: 0;
+    background-color: #ffebe9;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--ink);
+    background-image: var(--body-bg-image);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+#container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#container a {
+    color: #f792b2;
+    font-weight: bold;
+}
+
+#header {
+    width: 100%;
+    background-color: #f792b2;
+    /* header color here! */
+    height: 150px;
+    /* this is only for a background image! */
+    /* if you want to put images IN the header, 
+      you can add them directly to the <div id="header"></div> element! */
+    background-image: var(--header-image);
+    background-size: 100%;
+}
+
+/* navigation section!! */
+#navbar {
+    height: 40px;
+    background-color: #ffebe9;
+    /* navbar color */
+    width: 100%;
+}
+
+#navbar ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    justify-content: space-evenly;
+}
+
+#navbar li {
+    padding-top: 10px;
+}
+
+/* navigation links*/
+#navbar li a {
+    color: #32140a;
+    /* navbar text color */
+    font-weight: 800;
+    text-decoration: none;
+    /* this removes the underline */
+}
+
+/* navigation link when a link is hovered over */
+#navbar li a:hover {
+    color: #a49cba;
+    text-decoration: underline;
+}
+
+#flex {
+    display: flex;
+    height: 500px; /* change this to whatever height you want */
+}
+
+/* this colors BOTH sidebars
+    if you want to style them separately,
+    create styles for #leftSidebar and #rightSidebar */
+aside {
+    background-color: #ffebe9;
+    width: 200px;
+    padding: 20px;
+    font-size: smaller;
+    /* this makes the sidebar text slightly smaller */
+    overflow-y: auto; /* scrollbar appears only when content is taller than the box */
+}
+
+
+/* this is the color of the main content area,
+    between the sidebars! */
+main {
+    background-color: #ddc0bc;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('pinkgingham.jpeg');
+    background-size: cover;
+    background-position: center;
+    flex: 1;
+    padding: 20px;
+    order: 2;
+    overflow-y: auto;
+}
+/* what's this "order" stuff about??
+    allow me to explain!
+    if you're using both sidebars, the "order" value
+    tells the CSS the order in which to display them.
+    left sidebar is 1, content is 2, and right sidebar is 3! */
+
+#leftSidebar {
+    order: 1;
+}
+
+#rightSidebar {
+    order: 3;
+}
+
+footer {
+    background-color: #ffebe9;
+    /* background color for footer */
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    text-align: center;
+    /* this centers the footer text */
+}
+
+h1,
+h2,
+h3 {
+    color: var(--ink);
+}
+
+h1 {
+    font-size: 25px;
+}
+
+strong {
+    /* this styles bold text */
+    color: #f792b2;
+}
+
+/* this is just a cool box, it's the darker colored one */
+.box {
+    background-color: #f792b2;
+    border: 1px solid #f792b2;
+    padding: 10px;
+}
+
+/* CSS for extras */
+
+#topBar {
+    width: 100%;
+    height: 30px;
+    padding: 10px;
+    font-size: smaller;
+    background-color: #f792b2;
+}
+
+
+/* ================================================
+   MICROBLOG
+   Everything here starts with .microblog so it
+   only affects the microblog box.
+   ================================================ */
+
+.microblog {
+    /* colors: change these to recolor the whole box */
+    --mb-frame:  var(--ink);    /* outer frame */
+    --mb-bg:     var(--cream);  /* inside the box */
+    --mb-border: var(--ink);    /* avatar border */
+    --mb-text:   var(--ink);    /* date + text */
+    --mb-track:  var(--ink);    /* scrollbar track */
+    --mb-thumb:  var(--cream);  /* scrollbar handle */
+    --mb-button: var(--cream);  /* scrollbar arrow buttons */
+    --mb-height: 300px;     /* height of one visible entry */
+
+    max-width: 640px;
+    margin: 0 auto 24px;
+    padding: 12px;
+    background: var(--mb-frame);
+    border-radius: 22px;
+    outline: 3px dotted var(--mb-bg);   /* the dotted "scallop" edge */
+    outline-offset: -6px;
+    font-family: "DotGothic16", "Courier New", monospace;
+}
+
+.microblog .feed {
+    height: var(--mb-height);
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;   /* each entry snaps into view */
+    background: var(--mb-bg);
+    border-radius: 14px;
+}
+
+/* Firefox only. (Chrome ignores the webkit scrollbar styling below if
+   these are set, so they are limited to browsers without it.) */
+@supports not selector(::-webkit-scrollbar) {
+    .microblog .feed {
+        scrollbar-width: thin;
+        scrollbar-color: var(--mb-thumb) var(--mb-track);
+    }
+}
+
+/* Chrome / Safari / Edge scrollbar (overrides your site-wide one) */
+.microblog .feed::-webkit-scrollbar {
+    width: 22px;
+}
+
+.microblog .feed::-webkit-scrollbar-track {
+    background: var(--mb-track);
+    border-radius: 11px;
+}
+
+.microblog .feed::-webkit-scrollbar-thumb {
+    background: var(--mb-thumb);
+    border: 3px solid var(--mb-track);
+    border-radius: 11px;
+    box-shadow: none;
+}
+
+/* up and down arrow buttons */
+.microblog .feed::-webkit-scrollbar-button:vertical:start:decrement,
+.microblog .feed::-webkit-scrollbar-button:vertical:end:increment {
+    display: block;
+    width: 22px;
+    height: 22px;
+    background-color: var(--mb-button);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 12px;
+    border: 2px solid var(--mb-track);
+    border-radius: 8px;
+}
+
+.microblog .feed::-webkit-scrollbar-button:vertical:start:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 2 9 8H1z' fill='%2332140a'/%3E%3C/svg%3E");
+}
+
+.microblog .feed::-webkit-scrollbar-button:vertical:end:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 8 1 2h8z' fill='%2332140a'/%3E%3C/svg%3E");
+}
+
+/* one post */
+.microblog .entry {
+    min-height: 100%;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 18px 14px 18px 16px;
+    scroll-snap-align: start;
+}
+
+.microblog .avatar {
+    flex: 0 0 auto;
+    width: 110px;
+    height: 110px;
+    margin: 0;
+    object-fit: cover;
+    border: 4px solid var(--mb-border);
+    border-radius: 12px;
+    background: var(--mb-frame);
+}
+
+.microblog .entry-body {
+    min-width: 0;
+}
+
+.microblog .entry-date {
+    margin: 0 0 12px;
+    font-family: inherit;
+    font-size: 1.9rem;
+    font-weight: normal;
+    line-height: 1;
+    text-shadow: none;
+}
+
+/* "#container" is here so this wins over your "#container a" rule */
+#container .microblog .entry-date a {
+    color: var(--mb-text);
+    font-weight: normal;
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+}
+
+#container .microblog .entry-date a:hover,
+#container .microblog .entry-date a:focus-visible {
+    color: var(--cream);
+    background: var(--ink);
+}
+
+.microblog .entry-text {
+    margin: 0;
+    color: var(--mb-text);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* small screens: avatar goes above the text */
+@media only screen and (max-width: 520px) {
+    .microblog {
+        --mb-height: 360px;
+    }
+
+    .microblog .entry {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .microblog .avatar {
+        width: 90px;
+        height: 90px;
+    }
+
+    .microblog .entry-date {
+        font-size: 1.6rem;
+    }
+}
+
+/* ================= END MICROBLOG ================= */
+
+
+/* ================================================
+   SIDEBAR SCROLLBAR for the main column and sidebars
+   (same look as the microblog). "#flex" is in the
+   selectors so these win over the site-wide
+   scrollbar rules at the bottom of this file.
+   ================================================ */
+
+#flex main,
+#flex aside {
+    --sb-track:  var(--ink);    /* track */
+    --sb-thumb:  var(--cream);  /* handle */
+    --sb-button: var(--cream);  /* arrow buttons */
+}
+
+/* Firefox only (Chrome would ignore the styling below if these were set) */
+@supports not selector(::-webkit-scrollbar) {
+    #flex main,
+    #flex aside {
+        scrollbar-width: thin;
+        scrollbar-color: var(--sb-thumb) var(--sb-track);
+    }
+}
+
+#flex main::-webkit-scrollbar,
+#flex aside::-webkit-scrollbar {
+    width: 22px;
+}
+
+#flex main::-webkit-scrollbar-track,
+#flex aside::-webkit-scrollbar-track {
+    background: var(--sb-track);
+    border-radius: 11px;
+}
+
+#flex main::-webkit-scrollbar-thumb,
+#flex aside::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb);
+    border: 3px solid var(--sb-track);
+    border-radius: 11px;
+    box-shadow: none;
+}
+
+#flex main::-webkit-scrollbar-button:vertical:start:decrement,
+#flex main::-webkit-scrollbar-button:vertical:end:increment,
+#flex aside::-webkit-scrollbar-button:vertical:start:decrement,
+#flex aside::-webkit-scrollbar-button:vertical:end:increment {
+    display: block;
+    width: 22px;
+    height: 22px;
+    background-color: var(--sb-button);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 12px;
+    border: 2px solid var(--sb-track);
+    border-radius: 8px;
+}
+
+#flex main::-webkit-scrollbar-button:vertical:start:decrement,
+#flex aside::-webkit-scrollbar-button:vertical:start:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 2 9 8H1z' fill='%2332140a'/%3E%3C/svg%3E");
+}
+
+#flex main::-webkit-scrollbar-button:vertical:end:increment,
+#flex aside::-webkit-scrollbar-button:vertical:end:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 8 1 2h8z' fill='%2332140a'/%3E%3C/svg%3E");
+}
+
+/* ================= END SIDEBAR SCROLLBAR ================= */
+
+
+/* ================================================
+   CHATBOT (works with chatbot.js)
+   ================================================ */
+
+#chatbot {
+    --cb-accent: #f792b2;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    color: var(--ink);
+}
+
+#chatbot *,
+#chatbot button,
+#chatbot input {
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+#chatbot .cb-toggle {
+    padding: 10px 18px;
+    font-size: 1rem;
+    color: var(--cream);
+    background: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--cb-accent);
+    cursor: pointer;
+}
+
+#chatbot .cb-toggle:hover {
+    color: var(--ink);
+    background: var(--cb-accent);
+}
+
+#chatbot .cb-panel {
+    position: absolute;
+    right: 0;
+    bottom: 56px;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    height: 380px;
+    max-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--cb-accent);
+    overflow: hidden;
+}
+
+/* needed because "display: flex" above would otherwise beat the hidden attribute */
+#chatbot .cb-panel[hidden] {
+    display: none;
+}
+
+#chatbot .cb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    color: var(--cream);
+    background: var(--ink);
+}
+
+#chatbot .cb-close {
+    padding: 0 6px;
+    font-size: 1.1rem;
+    color: var(--cream);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+#chatbot .cb-close:hover {
+    color: var(--cb-accent);
+}
+
+#chatbot .cb-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    overflow-y: auto;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+#chatbot .cb-msg {
+    max-width: 85%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+#chatbot .cb-bot {
+    align-self: flex-start;
+    color: var(--ink);
+    background: var(--cb-accent);
+    border: 2px solid var(--ink);
+}
+
+#chatbot .cb-user {
+    align-self: flex-end;
+    color: var(--cream);
+    background: var(--ink);
+    border: 2px solid var(--ink);
+}
+
+#chatbot .cb-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 12px 8px;
+}
+
+#chatbot .cb-chip {
+    padding: 3px 9px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#chatbot .cb-chip:hover {
+    color: var(--cream);
+    background: var(--ink);
+}
+
+#chatbot .cb-form {
+    display: flex;
+    border-top: 3px solid var(--ink);
+}
+
+#chatbot .cb-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 0;
+    border-radius: 0;
+}
+
+#chatbot .cb-send {
+    padding: 0 14px;
+    font-size: 1rem;
+    color: var(--cream);
+    background: var(--ink);
+    border: 0;
+    cursor: pointer;
+}
+
+#chatbot .cb-send:hover {
+    color: var(--ink);
+    background: var(--cb-accent);
+}
+
+#chatbot button:focus-visible,
+#chatbot .cb-input:focus-visible {
+    outline: 3px solid var(--cb-accent);
+    outline-offset: 2px;
+}
+
+#chatbot .cb-input:focus-visible {
+    outline-offset: -3px;
+}
+
+/* ================= END CHATBOT ================= */
+
+
+/* BELOW THIS POINT IS MEDIA QUERY */
+
+/* so you wanna change the width of your page? 
+    by default, the container width is 900px.
+    in order to keep things responsive, take your new height,
+    and then subtrack it by 100. use this new number as the 
+    "max-width" value below
+    */
+
+@media only screen and (max-width: 800px) {
+    #flex {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    aside {
+        width: 100%;
+        max-height: 300px;
+    }
+
+    /* the order of the items is adjusted here for responsiveness!
+      since the sidebars would be too small on a mobile device.
+      feel free to play around with the order!
+      */
+    main {
+        order: 1;
+        max-height: 300px;
+    }
+
+    #leftSidebar {
+        order: 2;
+    }
+
+    #rightSidebar {
+        order: 3;
+    }
+
+    #navbar ul {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* CUSTOM SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 14px;
+}
+
+::-webkit-scrollbar:horizontal {
+    height: 14px;
+}
+
+::-webkit-scrollbar-corner {
+    background: #ffeaf7;
+}
+
+
+::-webkit-scrollbar-track:vertical {
+    background: linear-gradient(90deg, #ffe4f3, #fbe4ff);
+    border-radius: 0px;
+}
+
+::-webkit-scrollbar-track:horizontal {
+    background: linear-gradient(180deg, #ffe4f3, #fbe4ff);
+    border-radius: 0px;
+}
+
+
+::-webkit-scrollbar-thumb {
+    border: 1.5px solid #e7b6d8;
+    border-radius: 0px;
+    box-shadow: inset 0 -1px 2px #fff, inset 0 1px 2px #fff;
+}
+
+::-webkit-scrollbar-thumb:vertical {
+    background: linear-gradient(90deg, #ffd1ea 40%, #f3c7ff 100%);
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+    background: linear-gradient(180deg, #ffd1ea 40%, #f3c7ff 100%);
+}
+
+
+::-webkit-scrollbar-button:horizontal:end:increment,
+::-webkit-scrollbar-button:horizontal:start:decrement,
+::-webkit-scrollbar-button:vertical:end:increment,
+::-webkit-scrollbar-button:vertical:start:decrement {
+    display: block;
+}
+
+::-webkit-scrollbar-button:vertical {
+    height: 15px;
+}
+
+
+::-webkit-scrollbar-button:vertical:start:decrement {
+    background: #ffe4f3;
+    background-image: url("https://dl.dropbox.com/s/n9ji42h9hdgdtpc/scroll3.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% auto;
+    border: 1.5px solid #e7b6d8;
+    border-radius: 0px;
+}
+
+
+::-webkit-scrollbar-button:vertical:end:increment {
+    background: #fbe4ff;
+    background-image: url("https://dl.dropbox.com/s/cdcco6pih7n1lae/scroll4.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% auto;
+    border: 1.5px solid #e7b6d8;
+    border-radius: 0px;
+}
+
+::-webkit-scrollbar-button:horizontal {
+    width: 14px;
+}
+
+
+::-webkit-scrollbar-button:horizontal:start:decrement {
+    background: linear-gradient(180deg, #ffe4f3, #fbe4ff);
+    background-image: url("https://dl.dropbox.com/s/xcm618ghd823271/scroll5.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% auto;
+    border: 1.5px solid #e7b6d8;
+    border-radius: 0px;
+}
+
+
+::-webkit-scrollbar-button:horizontal:end:increment {
+    background: linear-gradient(180deg, #ffe4f3, #fbe4ff);
+    background-image: url("https://dl.dropbox.com/s/byeyi7am889ii9m/scroll6.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% auto;
+    border: 1.5px solid #e7b6d8;
+    border-radius: 0px;
+}
+
+.back-link {
+    margin: 0 0 12px;
+    font-size: smaller;
+}
+
+/* intro box at the top of the page */
+.picks-intro {
+    max-width: 640px;
+    margin: 0 auto 18px;
+    padding: 14px 18px;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #f792b2;
+}
+
+.picks-intro p {
+    margin: 0 0 8px;
+}
+
+.picks-intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* the list of entries */
+.picks {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* one entry = art on the left, info on the right */
+.pick {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #f792b2;
+}
+
+.pick-art {
+    flex: 0 0 150px;
+    text-align: center;
+}
+
+.pick-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 8px;
+    border: 4px solid var(--ink);
+    border-radius: 12px;
+    background: var(--ink);
+}
+
+.pick-art .pick-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
+
+.pick-art .pick-meta {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+}
+
+.pick-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* genre tags: same look as the chatbot chips */
+.pick-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.pick-genres li {
+    padding: 2px 9px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: #f792b2;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+}
+
+.pick-text {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.pick-links {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* hearts divider between entries */
+.pick-divider {
+    display: block;
+    margin: 14px auto;
+    max-width: 100%;
+}
+
+/* "currently playing / watching" box at the bottom */
+.picks-now {
+    max-width: 640px;
+    margin: 18px auto 24px;
+    padding: 12px 18px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 22px;
+    outline: 3px dotted var(--cream);
+    outline-offset: -6px;
+}
+
+.picks-now h2 {
+    margin: 0 0 6px;
+    color: var(--cream);
+    font-size: 1.2rem;
+}
+
+.picks-now p {
+    margin: 0;
+}
+
+/* small screens: art goes above the info */
+@media only screen and (max-width: 520px) {
+    .pick {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pick-art {
+        flex-basis: auto;
+        width: 130px;
+    }
+
+    .pick-info {
+        width: 100%;
+    }
+}
+/* ================================================
+   PICKS (games.html + anime.html)
+   Paste this at the bottom of styles.css, just
+   above the "BELOW THIS POINT IS MEDIA QUERY" part.
+   Uses your existing --ink / --cream colors and the
+   same dotted frame + pink shadow as the microblog
+   and chatbot.
+   ================================================ */
+
+.back-link {
+    margin: 0 0 12px;
+    font-size: smaller;
+}
+
+/* intro box at the top of the page */
+.picks-intro {
+    max-width: 640px;
+    margin: 0 auto 18px;
+    padding: 14px 18px;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #f792b2;
+}
+
+.picks-intro p {
+    margin: 0 0 8px;
+}
+
+.picks-intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* the list of entries */
+.picks {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* one entry = art on the left, info on the right */
+.pick {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #f792b2;
+}
+
+.pick-art {
+    flex: 0 0 150px;
+    text-align: center;
+}
+
+.pick-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 8px;
+    border: 4px solid var(--ink);
+    border-radius: 12px;
+    background: var(--ink);
+}
+
+.pick-art .pick-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.2;
+}
+
+.pick-art .pick-meta {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+}
+
+.pick-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* genre tags: same look as the chatbot chips */
+.pick-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.pick-genres li {
+    padding: 2px 9px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: #f792b2;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+}
+
+.pick-text {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.pick-links {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* hearts divider between entries */
+.pick-divider {
+    display: block;
+    margin: 14px auto;
+    max-width: 100%;
+}
+
+/* "currently playing / watching" box at the bottom */
+.picks-now {
+    max-width: 640px;
+    margin: 18px auto 24px;
+    padding: 12px 18px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 22px;
+    outline: 3px dotted var(--cream);
+    outline-offset: -6px;
+}
+
+.picks-now h2 {
+    margin: 0 0 6px;
+    color: var(--cream);
+    font-size: 1.2rem;
+}
+
+.picks-now p {
+    margin: 0;
+}
+
+/* small screens: art goes above the info */
+@media only screen and (max-width: 520px) {
+    .pick {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pick-art {
+        flex-basis: auto;
+        width: 130px;
+    }
+
+    .pick-info {
+        width: 100%;
+    }
+}
+
+/* ================= END PICKS ================= */
+
+
+/* ================================================
+   GALLERY (graphic-design.html)
+   Paste this under the PICKS block in styles.css.
+   A grid of small thumbnails that link to full-size
+   images. Same ink border + pink shadow as the cards.
+   ================================================ */
+
+.gallery {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+}
+
+.gallery li {
+    margin: 0;
+    padding: 8px;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 #f792b2;
+    text-align: center;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 3px solid var(--ink);
+    border-radius: 8px;
+    background: var(--ink);
+}
+
+.gallery a:hover img,
+.gallery a:focus-visible img {
+    border-color: #f792b2;
+}
+
+.gallery figcaption,
+.gallery .gallery-cap {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+/* heading that sits above a section on the page */
+.picks-heading {
+    max-width: 640px;
+    margin: 22px auto 12px;
+    font-size: 1.3rem;
+}
