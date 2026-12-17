@@ -91,7 +91,7 @@ aside {
 
 main {
     background-color: #ddc0bc;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('pinkgingham.jpeg');
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('images/pinkgingham.jpeg');
     background-size: cover;
     background-position: center;
     flex: 1;
