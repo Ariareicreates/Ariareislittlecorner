@@ -1,41 +1,17 @@
 :root {
-    --header-image: url('header.png');
-    --body-bg-image: url('polkadotback.png');
+    --header-image: url('images/header.png');
+    --body-bg-image: url('images/polkadotback.png');
 
     /* colors */
     --content: #6b6e25;
-    --cream: #ffebe9;   /* header text + light areas */
-    --ink:   #32140a;   /* body text + dark areas */
+    --cream: #ffebe9;   
+    --ink:   #32140a;  
 }
 
-
-@font-face {
-    font-family: Nunito;
-    src: url('https://sadhost.neocities.org/fonts/Nunito-Regular.ttf');
-}
-
-@font-face {
-    font-family: Nunito;
-    src: url('https://sadhost.neocities.org/fonts/Nunito-Bold.ttf');
-    font-weight: bold;
-}
-
-@font-face {
-    font-family: Nunito;
-    src: url('https://sadhost.neocities.org/fonts/Nunito-Italic.ttf');
-    font-style: italic;
-}
-
-@font-face {
-    font-family: Nunito;
-    src: url('https://sadhost.neocities.org/fonts/Nunito-BoldItalic.ttf');
-    font-style: italic;
-    font-weight: bold;
-}
 
 body {
     font-family: 'DotGothic16', 'Nunito', sans-serif;
-    font-synthesis: none; /* pixel font has no bold/italic, so don't fake them (looks smudgy) */
+    font-synthesis: none; 
     line-height: 1.5;
     margin: 0;
     background-color: #ffebe9;
@@ -64,11 +40,7 @@ body {
 #header {
     width: 100%;
     background-color: #f792b2;
-    /* header color here! */
     height: 150px;
-    /* this is only for a background image! */
-    /* if you want to put images IN the header, 
-      you can add them directly to the <div id="header"></div> element! */
     background-image: var(--header-image);
     background-size: 100%;
 }
@@ -77,7 +49,6 @@ body {
 #navbar {
     height: 40px;
     background-color: #ffebe9;
-    /* navbar color */
     width: 100%;
 }
 
@@ -93,16 +64,12 @@ body {
     padding-top: 10px;
 }
 
-/* navigation links*/
 #navbar li a {
     color: #32140a;
-    /* navbar text color */
     font-weight: 800;
     text-decoration: none;
-    /* this removes the underline */
 }
 
-/* navigation link when a link is hovered over */
 #navbar li a:hover {
     color: #a49cba;
     text-decoration: underline;
@@ -110,24 +77,18 @@ body {
 
 #flex {
     display: flex;
-    height: 500px; /* change this to whatever height you want */
+    height: 500px;
 }
 
-/* this colors BOTH sidebars
-    if you want to style them separately,
-    create styles for #leftSidebar and #rightSidebar */
 aside {
     background-color: #ffebe9;
     width: 200px;
     padding: 20px;
     font-size: smaller;
-    /* this makes the sidebar text slightly smaller */
-    overflow-y: auto; /* scrollbar appears only when content is taller than the box */
+    overflow-y: auto; 
 }
 
 
-/* this is the color of the main content area,
-    between the sidebars! */
 main {
     background-color: #ddc0bc;
     background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url('pinkgingham.jpeg');
@@ -138,11 +99,6 @@ main {
     order: 2;
     overflow-y: auto;
 }
-/* what's this "order" stuff about??
-    allow me to explain!
-    if you're using both sidebars, the "order" value
-    tells the CSS the order in which to display them.
-    left sidebar is 1, content is 2, and right sidebar is 3! */
 
 #leftSidebar {
     order: 1;
@@ -154,12 +110,10 @@ main {
 
 footer {
     background-color: #ffebe9;
-    /* background color for footer */
     width: 100%;
     height: 40px;
     padding: 10px;
     text-align: center;
-    /* this centers the footer text */
 }
 
 h1,
@@ -177,7 +131,6 @@ strong {
     color: #f792b2;
 }
 
-/* this is just a cool box, it's the darker colored one */
 .box {
     background-color: #f792b2;
     border: 1px solid #f792b2;
@@ -195,22 +148,16 @@ strong {
 }
 
 
-/* ================================================
-   MICROBLOG
-   Everything here starts with .microblog so it
-   only affects the microblog box.
-   ================================================ */
 
 .microblog {
-    /* colors: change these to recolor the whole box */
-    --mb-frame:  var(--ink);    /* outer frame */
-    --mb-bg:     var(--cream);  /* inside the box */
-    --mb-border: var(--ink);    /* avatar border */
-    --mb-text:   var(--ink);    /* date + text */
-    --mb-track:  var(--ink);    /* scrollbar track */
-    --mb-thumb:  var(--cream);  /* scrollbar handle */
-    --mb-button: var(--cream);  /* scrollbar arrow buttons */
-    --mb-height: 300px;     /* height of one visible entry */
+    --mb-frame:  var(--ink);    
+    --mb-bg:     var(--cream);  
+    --mb-border: var(--ink);    
+    --mb-text:   var(--ink);    
+    --mb-track:  var(--ink);    
+    --mb-thumb:  var(--cream);  
+    --mb-button: var(--cream);  
+    --mb-height: 300px;     
 
     max-width: 640px;
     margin: 0 auto 24px;
@@ -230,8 +177,6 @@ strong {
     border-radius: 14px;
 }
 
-/* Firefox only. (Chrome ignores the webkit scrollbar styling below if
-   these are set, so they are limited to browsers without it.) */
 @supports not selector(::-webkit-scrollbar) {
     .microblog .feed {
         scrollbar-width: thin;
@@ -239,7 +184,6 @@ strong {
     }
 }
 
-/* Chrome / Safari / Edge scrollbar (overrides your site-wide one) */
 .microblog .feed::-webkit-scrollbar {
     width: 22px;
 }
@@ -358,12 +302,6 @@ strong {
 /* ================= END MICROBLOG ================= */
 
 
-/* ================================================
-   SIDEBAR SCROLLBAR for the main column and sidebars
-   (same look as the microblog). "#flex" is in the
-   selectors so these win over the site-wide
-   scrollbar rules at the bottom of this file.
-   ================================================ */
 
 #flex main,
 #flex aside {
@@ -428,10 +366,6 @@ strong {
 /* ================= END SIDEBAR SCROLLBAR ================= */
 
 
-/* ================================================
-   CHATBOT (works with chatbot.js)
-   ================================================ */
-
 #chatbot {
     --cb-accent: #f792b2;
     position: fixed;
@@ -481,7 +415,6 @@ strong {
     overflow: hidden;
 }
 
-/* needed because "display: flex" above would otherwise beat the hidden attribute */
 #chatbot .cb-panel[hidden] {
     display: none;
 }
@@ -605,15 +538,6 @@ strong {
 /* ================= END CHATBOT ================= */
 
 
-/* BELOW THIS POINT IS MEDIA QUERY */
-
-/* so you wanna change the width of your page? 
-    by default, the container width is 900px.
-    in order to keep things responsive, take your new height,
-    and then subtrack it by 100. use this new number as the 
-    "max-width" value below
-    */
-
 @media only screen and (max-width: 800px) {
     #flex {
         flex-wrap: wrap;
@@ -625,10 +549,6 @@ strong {
         max-height: 300px;
     }
 
-    /* the order of the items is adjusted here for responsiveness!
-      since the sidebars would be too small on a mobile device.
-      feel free to play around with the order!
-      */
     main {
         order: 1;
         max-height: 300px;
@@ -753,7 +673,6 @@ strong {
     font-size: smaller;
 }
 
-/* intro box at the top of the page */
 .picks-intro {
     max-width: 640px;
     margin: 0 auto 18px;
@@ -772,13 +691,11 @@ strong {
     margin-bottom: 0;
 }
 
-/* the list of entries */
 .picks {
     max-width: 640px;
     margin: 0 auto;
 }
 
-/* one entry = art on the left, info on the right */
 .pick {
     display: flex;
     gap: 18px;
@@ -821,7 +738,6 @@ strong {
     min-width: 0;
 }
 
-/* genre tags: same look as the chatbot chips */
 .pick-genres {
     display: flex;
     flex-wrap: wrap;
@@ -851,14 +767,12 @@ strong {
     font-size: 0.95rem;
 }
 
-/* hearts divider between entries */
 .pick-divider {
     display: block;
     margin: 14px auto;
     max-width: 100%;
 }
 
-/* "currently playing / watching" box at the bottom */
 .picks-now {
     max-width: 640px;
     margin: 18px auto 24px;
@@ -896,21 +810,12 @@ strong {
         width: 100%;
     }
 }
-/* ================================================
-   PICKS (games.html + anime.html)
-   Paste this at the bottom of styles.css, just
-   above the "BELOW THIS POINT IS MEDIA QUERY" part.
-   Uses your existing --ink / --cream colors and the
-   same dotted frame + pink shadow as the microblog
-   and chatbot.
-   ================================================ */
 
 .back-link {
     margin: 0 0 12px;
     font-size: smaller;
 }
 
-/* intro box at the top of the page */
 .picks-intro {
     max-width: 640px;
     margin: 0 auto 18px;
@@ -929,13 +834,11 @@ strong {
     margin-bottom: 0;
 }
 
-/* the list of entries */
 .picks {
     max-width: 640px;
     margin: 0 auto;
 }
 
-/* one entry = art on the left, info on the right */
 .pick {
     display: flex;
     gap: 18px;
@@ -978,7 +881,6 @@ strong {
     min-width: 0;
 }
 
-/* genre tags: same look as the chatbot chips */
 .pick-genres {
     display: flex;
     flex-wrap: wrap;
@@ -1008,14 +910,12 @@ strong {
     font-size: 0.95rem;
 }
 
-/* hearts divider between entries */
 .pick-divider {
     display: block;
     margin: 14px auto;
     max-width: 100%;
 }
 
-/* "currently playing / watching" box at the bottom */
 .picks-now {
     max-width: 640px;
     margin: 18px auto 24px;
@@ -1054,15 +954,7 @@ strong {
     }
 }
 
-/* ================= END PICKS ================= */
 
-
-/* ================================================
-   GALLERY (graphic-design.html)
-   Paste this under the PICKS block in styles.css.
-   A grid of small thumbnails that link to full-size
-   images. Same ink border + pink shadow as the cards.
-   ================================================ */
 
 .gallery {
     max-width: 640px;
@@ -1106,9 +998,218 @@ strong {
     line-height: 1.3;
 }
 
-/* heading that sits above a section on the page */
 .picks-heading {
     max-width: 640px;
     margin: 22px auto 12px;
     font-size: 1.3rem;
 }
+
+#tamagotchi {
+    --tm-accent: #f792b2;
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    color: var(--ink);
+}
+
+#tamagotchi *,
+#tamagotchi button {
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+#tamagotchi [hidden] {
+    display: none !important;
+}
+
+#tamagotchi .tm-toggle {
+    padding: 10px 18px;
+    font-size: 1rem;
+    color: var(--cream);
+    background: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--tm-accent);
+    cursor: pointer;
+}
+
+#tamagotchi .tm-toggle:hover {
+    color: var(--ink);
+    background: var(--tm-accent);
+}
+
+/* the "device" */
+#tamagotchi .tm-panel {
+    position: absolute;
+    left: 0;
+    bottom: 56px;
+    width: 270px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    padding: 16px 18px 18px;
+    color: var(--cream);
+    background: var(--ink);
+    border-radius: 26px;
+    outline: 3px dotted var(--cream);
+    outline-offset: -6px;
+    box-shadow: 4px 4px 0 var(--tm-accent);
+}
+
+#tamagotchi .tm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 0 4px;
+    font-size: 0.95rem;
+}
+
+#tamagotchi .tm-close {
+    padding: 0 6px;
+    font-size: 1.1rem;
+    color: var(--cream);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+#tamagotchi .tm-close:hover {
+    color: var(--tm-accent);
+}
+
+/* the little screen */
+#tamagotchi .tm-screen {
+    position: relative;
+    padding: 6px;
+    background: #ddc0bc;
+    border: 3px solid var(--cream);
+    border-radius: 12px;
+}
+
+#tamagotchi .tm-canvas {
+    display: block;
+    width: 100%;
+    max-width: 170px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+
+#tamagotchi .tm-bubble {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 0 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+}
+
+#tamagotchi .tm-msg {
+    min-height: 2.8em;
+    margin: 10px 0 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+#tamagotchi .tm-stats {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    gap: 6px 8px;
+    font-size: 0.85rem;
+}
+
+#tamagotchi .tm-meter {
+    height: 12px;
+    background: var(--ink);
+    border: 2px solid var(--cream);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#tamagotchi .tm-fill {
+    height: 100%;
+    width: 0;
+    background: var(--tm-accent);
+    transition: width 0.3s steps(6);
+}
+
+#tamagotchi .tm-fill.low {
+    animation: tm-blink 1s steps(2) infinite;
+}
+
+@keyframes tm-blink {
+    50% { opacity: 0.25; }
+}
+
+#tamagotchi .tm-info {
+    margin: 10px 0;
+    font-size: 0.8rem;
+    text-align: center;
+    opacity: 0.8;
+}
+
+#tamagotchi .tm-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+#tamagotchi .tm-actions-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+#tamagotchi .tm-actions-1 {
+    grid-template-columns: 1fr;
+}
+
+#tamagotchi .tm-btn {
+    padding: 5px 2px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid var(--cream);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#tamagotchi .tm-btn:hover:not(:disabled) {
+    background: var(--tm-accent);
+    border-color: var(--tm-accent);
+}
+
+#tamagotchi .tm-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#tamagotchi button:focus-visible {
+    outline: 3px solid var(--tm-accent);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tamagotchi .tm-fill.low {
+        animation: none;
+    }
+
+    #tamagotchi .tm-fill {
+        transition: none;
+    }
+}
+
+@media only screen and (max-width: 520px) {
+    #tamagotchi .tm-panel {
+        width: 250px;
+    }
+}
+
