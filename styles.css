@@ -1212,4 +1212,6 @@ strong {
         width: 250px;
     }
 }
-
+body {
+  cursor: url('images/cursor.cur'), auto;
+}
